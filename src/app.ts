@@ -1,4 +1,5 @@
 import express, { type Application, type Request, type Response } from "express"
+import cors from "cors"
 import { authRoute } from "./modules/auth/auth.route"
 import { globalError } from "./middleware/error.middleware"
 import { eventRoute } from "./modules/event/event.route"
@@ -10,7 +11,7 @@ export const app:Application = express()
 
 //built-in middleware
 app.use(express.json())
-
+app.use(cors())
 
 
 
