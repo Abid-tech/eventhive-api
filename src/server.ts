@@ -1,3 +1,4 @@
+/// <reference path="./types/index.d.ts" />
 import app from "./app"
 import { initDB } from "./config/db"
 import config from "./config/env"
