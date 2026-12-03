@@ -9,6 +9,7 @@ route.post('/', auth(['organizer']) , eventController.createEvent)
 route.get('/', eventController.getEvent)
 route.get('/:id',eventController.getEventById)
 route.patch("/:id",auth(["organizer"]),eventController.updateEvent)
+route.delete("/:id",auth(["organizer"]),eventController.deleteEvent);
 
 
 

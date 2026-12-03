@@ -58,8 +58,51 @@ const getEventById = async(req:Request<{id:string}>,res:Response,next:NextFuncti
 }
 
 
+const updateEvent = async(req:Request<{ id: string }>, res:Response , next: NextFunction) =>{
+    try {
+
+        const { id } = req.params;
+
+        const result = await eventService.updateEventToDB(id,req.body,req.user!.id);
+
+        return res.status(200).json({
+            success: true,
+            message: "Event updated successfully",
+            data: result
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+
+
+const deleteEvent = async (
+  req: Request<{ id: string }>,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { id } = req.params;
+
+    await eventService.deleteEventFromDB(id, req.user!.id);
+
+    return res.status(200).json({
+      success: true,
+      message: "Event deleted successfully",
+      data: null
+    });
+
+  } catch (err) {
+    next(err);
+  }
+};
+
+
 export const eventController = {
     createEvent,
     getEvent,
-    getEventById
+    getEventById,
+    updateEvent,
+    deleteEvent
 }
